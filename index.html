@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#722f40">
+<title>Edith's Life Hub</title>
+
+<style>
+:root {
+  --wine:#722f40;
+  --coffee:#49372f;
+  --cream:#f4ebdd;
+  --grey:#aaa49c;
+  --gold:#bd9562;
+  --paper:#fffaf2;
+  --ink:#49372f;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Georgia,serif;
+}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+header {
+  background:var(--wine);
+  color:#fff8ef;
+  padding:22px 18px;
+  border-radius:0 0 25px 25px;
+}
+.top {display:flex;justify-content:space-between;align-items:center}
+.brand {font-size:23px;font-weight:bold}
+.subtitle {font-size:12px;opacity:.8;margin-top:5px}
+.gear {
+  border:1px solid #ffffff66;
+  background:transparent;color:white;
+  border-radius:50%;width:42px;height:42px;font-size:20px;
+}
+main {padding:17px;max-width:900px;margin:auto}
+.welcome {
+  background:var(--paper);
+  border:1px solid #d9c8b5;
+  border-radius:18px;
+  padding:20px;margin:18px 0;
+}
+.welcome h2 {color:var(--wine);margin:0 0 7px}
+.small {font-size:12px;color:#927d6c}
+.section-title {
+  color:var(--wine);
+  font-size:20px;
+  margin:25px 0 12px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.envelope {
+  background:var(--paper);
+  border:1px solid #d7c4ae;
+  border-radius:15px;
+  padding:15px 10px;
+  min-height:145px;
+  text-align:center;
+  color:var(--coffee);
+  box-shadow:0 3px 9px #49372f12;
+}
+.envelope:active {transform:scale(.98)}
+.seal {
+  width:43px;height:43px;border-radius:50%;
+  background:var(--wine);color:#f9e8d0;
+  display:grid;place-items:center;
+  margin:0 auto 9px;font-size:20px;
+  box-shadow:0 3px 6px #49372f33;
+}
+.envelope strong {display:block;color:var(--wine);font-size:15px}
+.envelope span:last-child {font-size:11px;color:#8b796c}
+.card {
+  background:var(--paper);
+  border:1px solid #ddcdbb;
+  border-radius:17px;
+  padding:17px;margin:13px 0;
+}
+h2,h3 {color:var(--wine)}
+.btn {
+  background:var(--wine);color:white;
+  border:0;border-radius:10px;
+  padding:11px 15px;margin:5px 3px 5px 0;
+}
+.btn.secondary {background:var(--coffee)}
+.btn.light {background:#e9dccb;color:var(--coffee)}
+.btn.danger {background:#8d3838}
+input,textarea,select {
+  width:100%;padding:12px;
+  border:1px solid #cdbba7;
+  border-radius:9px;background:#fffdf8;
+  color:var(--ink);margin:6px 0 13px;
+}
+textarea {min-height:100px;resize:vertical}
+label {font-size:13px;color:var(--coffee);display:block}
+.item {
+  background:#f5ecdf;border-radius:10px;
+  padding:12px;margin:8px 0;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:8px;flex-wrap:wrap;
+}
+.item button {border:0;background:transparent;color:var(--wine)}
+.gallery {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;margin-top:12px;
+}
+.photo {
+  position:relative;border-radius:12px;overflow:hidden;
+  background:#e9dccb;min-height:120px;
+}
+.photo img {width:100%;height:155px;object-fit:cover;display:block}
+.photo button {
+  position:absolute;right:5px;top:5px;
+  border:0;border-radius:50%;background:#fff;color:#722f40;
+  width:30px;height:30px;
+}
+.back {margin-bottom:12px}
+.hourglass-wrap {
+  text-align:center;background:#f2e4d1;
+  border-radius:18px;padding:22px;margin:15px 0;
+}
+.hourglass {
+  font-size:85px;display:inline-block;
+  animation:turn 4s ease-in-out infinite;
+  filter:drop-shadow(0 5px 5px #49372f33);
+}
+@keyframes turn {
+  0%,40% {transform:rotate(0deg)}
+  50%,90% {transform:rotate(180deg)}
+  100% {transform:rotate(360deg)}
+}
+.clock {font-size:38px;color:var(--wine);font-weight:bold;margin:12px}
+.progress {
+  height:8px;background:#dfd0bd;border-radius:8px;overflow:hidden;
+}
+.progress div {height:100%;background:var(--wine);width:0}
+footer {text-align:center;padding:25px;color:#927d6c;font-size:12px}
+.hidden {display:none}
+@media(min-width:600px) {
+  .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gallery {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="top">
+    <div>
+      <div class="brand">Edith's Life Hub 💌</div>
+      <div class="subtitle">A little world of my own</div>
+    </div>
+    <button class="gear" onclick="openSettings()">⚙</button>
+  </div>
+</header>
+
+<main id="app"></main>
+<footer>Made with love · Edith V.S. 🤎</footer>
+
+<script>
+const defaults = [
+ {id:"dreams",name:"Dear Dreams",icon:"🌷",desc:"My vision board & goals"},
+ {id:"future",name:"Dear Future",icon:"🕰️",desc:"Plans & countdowns"},
+ {id:"daily",name:"Dear Daily",icon:"☀️",desc:"My everyday life"},
+ {id:"body",name:"Dear Body",icon:"🧴",desc:"Self-care & wellness"},
+ {id:"time",name:"Dear Time",icon:"⏳",desc:"My hourglass timer"},
+ {id:"style",name:"Dear Style",icon:"👗",desc:"My wardrobe & outfits"},
+ {id:"diary",name:"Dear Diary",icon:"📖",desc:"My thoughts & memories"},
+ {id:"money",name:"Dear Money",icon:"💰",desc:"Savings & budget"},
+ {id:"faith",name:"Dear Faith",icon:"🕊️",desc:"Prayer & gratitude"},
+ {id:"adventures",name:"Dear Adventures",icon:"✈️",desc:"Places & bucket list"}
+];
+
+let data;
+try {
+ data=JSON.parse(localStorage.getItem("edithLifeHub"));
+} catch(e) { data=null; }
+
+if(!data) data={
+ sections:defaults,
+ theme:{wine:"#722f40",coffee:"#49372f",cream:"#f4ebdd"},
+ profileName:"Edith",
+ profileInitials:"EVS",
+ entries:{},
+ tasks:[],
+ water:0
+};
+
+data.sections=data.sections||defaults;
+data.entries=data.entries||{};
+data.theme=data.theme||{wine:"#722f40",coffee:"#49372f",cream:"#f4ebdd"};
+data.tasks=data.tasks||[];
+
+function save() {
+ try {
+  localStorage.setItem("edithLifeHub",JSON.stringify(data));
+ } catch(e) {
+  alert("Storage is full. Try removing some large pictures or saving fewer images.");
+ }
+}
+function esc(s) {
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function applyTheme() {
+ document.documentElement.style.setProperty("--wine",data.theme.wine);
+ document.documentElement.style.setProperty("--coffee",data.theme.coffee);
+ document.documentElement.style.setProperty("--cream",data.theme.cream);
+}
+applyTheme();
+
+function home() {
+ const app=document.getElementById("app");
+ app.innerHTML=`
+ <div class="welcome">
+  <div class="small">A NEW PAGE, A NEW DAY ✨</div>
+  <h2>Welcome home, ${esc(data.profileName||"Edith")}.</h2>
+  <p>Your dreams, memories, plans and little moments all in one place.</p>
+  <div class="small">YOUR LIFE · YOUR STORY · YOUR SPACE</div>
+ </div>
+
+ <h2 class="section-title">Open an envelope 💌</h2>
+ <div class="grid">
+ ${data.sections.map(s=>`
+  <button class="envelope" onclick="openSection('${esc(s.id)}')">
+   <span class="seal">${esc(s.icon||"💌")}</span>
+   <strong>${esc(s.name)}</strong>
+   <span>${esc(s.desc||"A little space for me")}</span>
+  </button>
+ `).join("")}
+ </div>
+
+ <div class="card">
+  <h3>⏳ A little time for yourself</h3>
+  <p>Ready for a focused session?</p>
+  <button class="btn" onclick="openSection('time')">Open hourglass timer</button>
+ </div>
+ `;
+}
+function getEntries(id) {
+ if(!data.entries[id]) data.entries[id]=[];
+ return data.entries[id];
+}
+function openSection(id) {
+ if(id==="time") return timerPage();
+ if(id==="daily") return dailyPage();
+ const s=data.sections.find(x=>x.id===id);
+ if(!s) return home();
+ const entries=getEntries(id);
+ document.getElementById("app").innerHTML=`
+ <button class="btn light back" onclick="home()">← Home</button>
+ <div class="welcome">
+  <div class="seal">${esc(s.icon||"💌")}</div>
+  <h2>${esc(s.name)}</h2>
+  <p>${esc(s.desc||"Your personal space.")}</p>
+ </div>
+
+ <div class="card">
+  <h3>✍️ Add a new page</h3>
+  <input id="entryTitle" placeholder="Give this page a title...">
+  <textarea id="entryText" placeholder="Write your thoughts, plans, ideas or memories..."></textarea>
+  <button class="btn" onclick="addEntry('${esc(id)}')">Save my page</button>
+ </div>
+
+ <div class="card">
+  <h3>📸 My pictures</h3>
+  <p class="small">Choose several pictures from your phone to create your own gallery.</p>
+  <input id="photos" type="file" accept="image/*" multiple>
+  <button class="btn" onclick="addPhotos('${esc(id)}')">Add pictures</button>
+  <div class="gallery">
+   ${entries.filter(e=>e.type==="photo").map(e=>`
+    <div class="photo">
+     <img src="${e.image}" alt="${esc(e.title||"My picture")}">
+     <button onclick="deleteEntry('${esc(id)}','${e.id}')">×</button>
+    </div>
+   `).join("")}
+  </div>
+ </div>
+
+ <h2 class="section-title">My letters & pages</h2>
+ ${entries.filter(e=>e.type!=="photo").length ? entries.filter(e=>e.type!=="photo").map(e=>`
+  <div class="card">
+   <h3>${esc(e.title)}</h3>
+   <p style="white-space:pre-wrap">${esc(e.text)}</p>
+   <button class="btn light" onclick="deleteEntry('${esc(id)}','${e.id}')">Delete</button>
+  </div>
+ `).join("") : `<div class="card">Your pages will appear here. Start writing your first one. 🤎</div>`}
+ `;
+}
+function addEntry(id) {
+ const title=document.getElementById("entryTitle").value.trim();
+ const text=document.getElementById("entryText").value.trim();
+ if(!title&&!text) return alert("Write something first.");
+ getEntries(id).unshift({id:String(Date.now()),type:"text",title:title||"My page",text});
+ save();openSection(id);
+}
+function addPhotos(id) {
+ const input=document.getElementById("photos");
+ const files=Array.from(input.files||[]);
+ if(!files.length) return alert("Choose some pictures first.");
+ let done=0;
+ files.forEach(file=>{
+  if(!file.type.startsWith("image/")) {done++;return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+   getEntries(id).unshift({
+    id:String(Date.now())+Math.random(),
+    type:"photo",title:file.name,image:reader.result
+   });
+   done++;
+   if(done===files.length) {save();openSection(id);}
+  };
+  reader.onerror=()=>{done++;if(done===files.length)openSection(id);};
+  reader.readAsDataURL(file);
+ });
+}
+function deleteEntry(id,entryId) {
+ if(!confirm("Delete this item?"))return;
+ data.entries[id]=getEntries(id).filter(e=>e.id!==entryId);
+ save();openSection(id);
+}
+
+function dailyPage() {
+ document.getElementById("app").innerHTML=`
+ <button class="btn light back" onclick="home()">← Home</button>
+ <div class="welcome"><h2>Dear Daily ☀️</h2><p>Small steps make a beautiful life.</p></div>
+ <div class="card">
+  <h3>My to-do list</h3>
+  <input id="taskInput" placeholder="What would you like to do?">
+  <button class="btn" onclick="addTask()">Add task</button>
+  ${data.tasks.map(t=>`
+   <div class="item">
+    <label style="display:flex;gap:8px;align-items:center">
+     <input type="checkbox" style="width:auto;margin:0" ${t.done?"checked":""} onchange="toggleTask('${t.id}')">
+     <span style="${t.done?"text-decoration:line-through":""}">${esc(t.text)}</span>
+    </label>
+    <button onclick="deleteTask('${t.id}')">✕</button>
+   </div>
+  `).join("")}
+ </div>
+ <div class="card">
+  <h3>💧 Water tracker</h3>
+  <p>Glasses today: <strong>${data.water||0}</strong></p>
+  <button class="btn" onclick="data.water=(data.water||0)+1;save();dailyPage()">+ Add a glass</button>
+  <button class="btn light" onclick="data.water=0;save();dailyPage()">Reset</button>
+ </div>`;
+}
+function addTask() {
+ const v=document.getElementById("taskInput").value.trim();
+ if(!v)return;
+ data.tasks.push({id:String(Date.now()),text:v,done:false});
+ save();dailyPage();
+}
+function toggleTask(id) {
+ const t=data.tasks.find(x=>x.id===id);
+ if(t)t.done=!t.done;
+ save();dailyPage();
+}
+function deleteTask(id) {
+ data.tasks=data.tasks.filter(t=>t.id!==id);
+ save();dailyPage();
+}
+
+let timerInterval=null,timerLeft=0,timerTotal=0;
+function timerPage() {
+ stopTimer();
+ document.getElementById("app").innerHTML=`
+ <button class="btn light back" onclick="home()">← Home</button>
+ <div class="welcome" style="text-align:center">
+  <h2>Dear Time ⏳</h2>
+  <p>Slow down. Focus. Make this moment count.</p>
+  <div class="hourglass-wrap">
+   <div class="hourglass">⏳</div>
+   <div class="clock" id="clock">25:00</div>
+   <div class="progress"><div id="timerProgress"></div></div>
+  </div>
+  <label>Choose your focus time</label>
+  <select id="minutes">
+   <option value="5">5 minutes</option>
+   <option value="15">15 minutes</option>
+   <option value="25" selected>25 minutes</option>
+   <option value="30">30 minutes</option>
+   <option value="45">45 minutes</option>
+   <option value="60">60 minutes</option>
+   <option value="90">90 minutes</option>
+  </select>
+  <button class="btn" onclick="startTimer()">Start</button>
+  <button class="btn secondary" onclick="pauseTimer()">Pause</button>
+  <button class="btn light" onclick="resetTimer()">Reset</button>
+  <p class="small" id="timerMessage">Your time, your pace. 🤎</p>
+ </div>
+ <div class="card">
+  <h3>Little reminder</h3>
+  <p>You don't have to do everything today. Just give the next few minutes your attention.</p>
+ </div>`;
+}
+function showClock() {
+ const m=String(Math.floor(timerLeft/60)).padStart(2,"0");
+ const s=String(timerLeft%60).padStart(2,"0");
+ const c=document.getElementById("clock");
+ if(c)c.textContent=m+":"+s;
+ const p=document.getElementById("timerProgress");
+ if(p)p.style.width=(timerTotal?100*(1-timerLeft/timerTotal):0)+"%";
+}
+function startTimer() {
+ if(timerInterval)return;
+ if(timerLeft<=0) {
+  timerTotal=Number(document.getElementById("minutes").value)*60;
+  timerLeft=timerTotal;
+ }
+ document.getElementById("timerMessage").textContent="Focus on one thing at a time. ✨";
+ showClock();
+ timerInterval=setInterval(()=>{
+  timerLeft--;
+  showClock();
+  if(timerLeft<=0) {
+   stopTimer();
+   document.getElementById("timerMessage").textContent="Beautiful work! Your session is complete. 🤎";
+   alert("Your focus session is complete!");
+  }
+ },1000);
+}
+function pauseTimer() {
+ stopTimer();
+ const m=document.getElementById("timerMessage");
+ if(m)m.textContent="Timer paused. Take a breath.";
+}
+function resetTimer() {
+ stopTimer();
+ timerLeft=0;
+ timerTotal=0;
+ const c=document.getElementById("clock");
+ if(c)c.textContent="25:00";
+ const p=document.getElementById("timerProgress");
+ if(p)p.style.width="0%";
+ const m=document.getElementById("timerMessage");
+ if(m)m.textContent="Ready when you are. 🤎";
+}
+function stopTimer() {
+ if(timerInterval)clearInterval(timerInterval);
+ timerInterval=null;
+}
+
+function openSettings() {
+ document.getElementById("app").innerHTML=`
+ <button class="btn light back" onclick="home()">← Home</button>
+ <div class="welcome"><h2>My Settings ⚙️</h2><p>Make your little world your own.</p></div>
+
+ <div class="card">
+  <h3>🎨 Appearance</h3>
+  <label>Burgundy</label><input type="color" value="${data.theme.wine}" onchange="changeTheme('wine',this.value)">
+  <label>Coffee brown</label><input type="color" value="${data.theme.coffee}" onchange="changeTheme('coffee',this.value)">
+  <label>Cream</label><input type="color" value="${data.theme.cream}" onchange="changeTheme('cream',this.value)">
+  <button class="btn" onclick="quickTheme('#722f40','#49372f','#f4ebdd')">Burgundy collection</button>
+  <button class="btn secondary" onclick="quickTheme('#594337','#49372f','#eee3d7')">Coffee collection</button>
+  <button class="btn light" onclick="quickTheme('#77736f','#49372f','#fff9f0')">Warm grey collection</button>
+ </div>
+
+ <div class="card">
+  <h3>👤 My profile</h3>
+  <label>My name</label>
+  <input id="profileName" value="${esc(data.profileName)}">
+  <label>My initials</label>
+  <input id="profileInitials" value="${esc(data.profileInitials)}">
+  <button class="btn" onclick="saveProfile()">Save profile</button>
+ </div>
+
+ <div class="card">
+  <h3>💌 My envelopes</h3>
+  <button class="btn" onclick="addSection()">+ Create envelope</button>
+  ${data.sections.map(s=>`
+   <div class="item">
+    <span>${esc(s.icon)} ${esc(s.name)}</span>
+    <span>
+     <button onclick="renameSection('${esc(s.id)}')">Rename</button>
+     <button onclick="changeIcon('${esc(s.id)}')">Icon</button>
+     ${!defaults.some(d=>d.id===s.id)?`<button onclick="removeSection('${esc(s.id)}')">Delete</button>`:""}
+    </span>
+   </div>
+  `).join("")}
+ </div>
+
+ <div class="card">
+  <h3>💾 Backup my dashboard</h3>
+  <p>Export your notes, tasks, settings and saved pictures.</p>
+  <button class="btn" onclick="exportData()">Download backup</button>
+  <label>Restore a previous backup</label>
+  <input type="file" accept=".json,application/json" onchange="importData(event)">
+ </div>
+
+ <div class="card">
+  <h3>About</h3>
+  <p>Edith's Life Hub · Personal Edition</p>
+  <p class="small">Your little world, designed by you. 🤎</p>
+ </div>`;
+}
+function changeTheme(k,v) {
+ data.theme[k]=v;save();applyTheme();
+}
+function quickTheme(w,c,cr) {
+ data.theme={wine:w,coffee:c,cream:cr};
+ save();applyTheme();openSettings();
+}
+function saveProfile() {
+ data.profileName=document.getElementById("profileName").value;
+ data.profileInitials=document.getElementById("profileInitials").value;
+ save();alert("Your profile has been saved!");
+}
+function addSection() {
+ const name=prompt("What would you like to call your new envelope?");
+ if(!name)return;
+ const id="custom"+Date.now();
+ data.sections.push({id,name,icon:"💌",desc:"My own little space"});
+ save();openSettings();
+}
+function renameSection(id) {
+ const s=data.sections.find(x=>x.id===id);
+ if(!s)return;
+ const n=prompt("New envelope name:",s.name);
+ if(n&&n.trim()){s.name=n.trim();save();openSettings();}
+}
+function changeIcon(id) {
+ const s=data.sections.find(x=>x.id===id);
+ if(!s)return;
+ const n=prompt("Choose an emoji for this envelope:",s.icon);
+ if(n){s.icon=n;save();openSettings();}
+}
+function removeSection(id) {
+ if(!confirm("Delete this envelope and its saved pages?"))return;
+ data.sections=data.sections.filter(x=>x.id!==id);
+ delete data.entries[id];
+ save();openSettings();
+}
+function exportData() {
+ const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="edith-life-hub-backup.json";
+ a.click();URL.revokeObjectURL(url);
+}
+function importData(event) {
+ const file=event.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try {
+   const d=JSON.parse(reader.result);
+   if(!d.sections||!d.theme)throw new Error("Invalid backup");
+   data=d;save();location.reload();
+  } catch(e) {alert("That backup file could not be opened.");}
+ };
+ reader.readAsText(file);
+}
+home();
+</script>
+</body>
+</html>
