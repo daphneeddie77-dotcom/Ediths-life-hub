@@ -3,563 +3,443 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#722f40">
-<title>Edith's Life Hub</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#702b40">
+<title>Edith's Life Hub ♡</title>
 
 <style>
-:root {
-  --wine:#722f40;
-  --coffee:#49372f;
-  --cream:#f4ebdd;
-  --grey:#aaa49c;
-  --gold:#bd9562;
-  --paper:#fffaf2;
-  --ink:#49372f;
+:root{
+ --wine:#702b40;--pink:#e9b9c5;--blush:#f8e5e8;
+ --cream:#fff6ed;--brown:#49352f;--gold:#c69b68;
+ --paper:#fffaf5;--muted:#a58a85;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--cream);
-  color:var(--ink);
-  font-family:Georgia,serif;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#702b40;color:var(--brown);
+ font-family:Georgia,serif;
 }
-button,input,textarea,select {font:inherit}
-button {cursor:pointer}
-header {
-  background:var(--wine);
-  color:#fff8ef;
-  padding:22px 18px;
-  border-radius:0 0 25px 25px;
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}
+header{
+ padding:18px 17px;color:white;
+ background:linear-gradient(135deg,#4b1d2d,#873c53);
+ border-bottom:3px solid var(--gold);
 }
-.top {display:flex;justify-content:space-between;align-items:center}
-.brand {font-size:23px;font-weight:bold}
-.subtitle {font-size:12px;opacity:.8;margin-top:5px}
-.gear {
-  border:1px solid #ffffff66;
-  background:transparent;color:white;
-  border-radius:50%;width:42px;height:42px;font-size:20px;
+.headerrow{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:23px;font-weight:bold}
+.tagline{font-size:11px;letter-spacing:2px;margin-top:5px;color:#f5dce2}
+.gear{
+ border:1px solid #ffffff88;background:#ffffff18;
+ color:white;border-radius:50%;width:43px;height:43px;font-size:21px
 }
-main {padding:17px;max-width:900px;margin:auto}
-.welcome {
-  background:var(--paper);
-  border:1px solid #d9c8b5;
-  border-radius:18px;
-  padding:20px;margin:18px 0;
+main{max-width:1000px;margin:auto;padding:14px}
+.cover{
+ background:linear-gradient(135deg,#f7dfe5,#fff7ef);
+ border:5px double #c69b68;border-radius:19px;
+ padding:20px;text-align:center;position:relative;
+ overflow:hidden;margin:10px 0 18px;
+ box-shadow:0 6px 20px #2a0e182e;
 }
-.welcome h2 {color:var(--wine);margin:0 0 7px}
-.small {font-size:12px;color:#927d6c}
-.section-title {
-  color:var(--wine);
-  font-size:20px;
-  margin:25px 0 12px;
+.cover:before,.cover:after{content:"✿";position:absolute;color:#bd8291;font-size:38px}
+.cover:before{top:5px;left:10px}.cover:after{bottom:0;right:10px}
+.cover h1{font-size:30px;color:#702b40;margin:8px 0}
+.cover p{margin:5px;font-size:13px}
+.coverphoto{
+ width:100%;height:145px;object-fit:cover;
+ border-radius:12px;margin:12px 0 3px;
+ border:3px solid white;
 }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
+.eyebrow{font-size:10px;letter-spacing:3px;color:#986a72}
+h2,h3{color:var(--wine)}
+h2{font-size:22px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}
+.sectionhead h2{margin:0}
+.stickers{
+ display:flex;gap:12px;justify-content:center;
+ flex-wrap:wrap;margin:13px 0;
 }
-.envelope {
-  background:var(--paper);
-  border:1px solid #d7c4ae;
-  border-radius:15px;
-  padding:15px 10px;
-  min-height:145px;
-  text-align:center;
-  color:var(--coffee);
-  box-shadow:0 3px 9px #49372f12;
+.sticker{
+ border:0;background:transparent;font-size:35px;
+ transition:transform .25s;filter:drop-shadow(0 3px 2px #5b273333);
 }
-.envelope:active {transform:scale(.98)}
-.seal {
-  width:43px;height:43px;border-radius:50%;
-  background:var(--wine);color:#f9e8d0;
-  display:grid;place-items:center;
-  margin:0 auto 9px;font-size:20px;
-  box-shadow:0 3px 6px #49372f33;
+.sticker:active{transform:rotate(-20deg) scale(1.5)}
+.sticker.moving{animation:wiggle .65s ease}
+@keyframes wiggle{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-18deg) scale(1.25)}50%{transform:rotate(18deg) scale(1.3)}75%{transform:rotate(-10deg)}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{
+ border:2px solid #e5c3c5;border-radius:15px;
+ overflow:hidden;background:var(--paper);padding:0;
+ color:var(--brown);text-align:left;
+ box-shadow:0 4px 10px #34131a22;
+ transition:transform .2s,box-shadow .2s;
 }
-.envelope strong {display:block;color:var(--wine);font-size:15px}
-.envelope span:last-child {font-size:11px;color:#8b796c}
-.card {
-  background:var(--paper);
-  border:1px solid #ddcdbb;
-  border-radius:17px;
-  padding:17px;margin:13px 0;
+.tile:active{transform:scale(.96)}
+.tile img{width:100%;height:115px;object-fit:cover;display:block}
+.tiletext{padding:10px}
+.tile strong{display:block;color:var(--wine);font-size:15px}
+.tile small{color:#997c7c;font-size:11px}
+.tile .emoji{font-size:24px}
+.card{
+ background:var(--paper);border:1px solid #e5c5c4;
+ border-radius:15px;padding:15px;margin:12px 0;
+ box-shadow:0 3px 10px #34131a12;
 }
-h2,h3 {color:var(--wine)}
-.btn {
-  background:var(--wine);color:white;
-  border:0;border-radius:10px;
-  padding:11px 15px;margin:5px 3px 5px 0;
+.btn{
+ background:var(--wine);color:white;border:0;
+ padding:10px 14px;border-radius:9px;margin:4px 3px 4px 0;
 }
-.btn.secondary {background:var(--coffee)}
-.btn.light {background:#e9dccb;color:var(--coffee)}
-.btn.danger {background:#8d3838}
-input,textarea,select {
-  width:100%;padding:12px;
-  border:1px solid #cdbba7;
-  border-radius:9px;background:#fffdf8;
-  color:var(--ink);margin:6px 0 13px;
+.btn.alt{background:#dcb2bc;color:#542637}
+.btn.gold{background:var(--gold);color:#3e2830}
+.btn.danger{background:#943d4c}
+input,textarea,select{
+ display:block;width:100%;padding:11px;margin:7px 0 13px;
+ border:1px solid #dfc4c3;border-radius:9px;
+ background:#fffdf9;color:var(--brown);
 }
-textarea {min-height:100px;resize:vertical}
-label {font-size:13px;color:var(--coffee);display:block}
-.item {
-  background:#f5ecdf;border-radius:10px;
-  padding:12px;margin:8px 0;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:8px;flex-wrap:wrap;
+textarea{min-height:100px}
+label{font-size:13px;color:var(--wine)}
+.back{margin:4px 0 12px}
+.muted{color:var(--muted);font-size:12px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:11px}
+.gallery img{width:100%;height:145px;object-fit:cover;display:block;cursor:pointer}
+.gallery figcaption{background:#fff7f0;padding:6px;font-size:11px}
+.gallery .del{position:absolute;right:5px;top:5px;border:0;background:white;color:var(--wine);border-radius:50%;width:28px;height:28px}
+.calendarhead{display:flex;justify-content:space-between;align-items:center}
+.calendarhead button{border:0;background:#f3dce1;color:var(--wine);padding:8px 12px;border-radius:8px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dayname{text-align:center;font-size:10px;color:#a2747d;padding:6px 0}
+.day{
+ min-height:42px;border:1px solid #f0dadd;
+ background:#fff7f4;border-radius:6px;color:var(--brown);
+ font-size:12px;position:relative;padding:5px 1px;
 }
-.item button {border:0;background:transparent;color:var(--wine)}
-.gallery {
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;margin-top:12px;
+.day.today{background:#702b40;color:white}
+.day.has{border:2px solid var(--gold)}
+.day .dot{position:absolute;bottom:3px;left:0;right:0;text-align:center;color:#b66b7c;font-size:10px}
+.day.today .dot{color:white}
+.weekrow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.weekday{background:#f9e8e9;border-radius:9px;padding:9px 2px;text-align:center;font-size:11px}
+.weekday strong{display:block;font-size:15px;color:var(--wine);margin-top:8px}
+.hourglassbox{
+ background:linear-gradient(145deg,#f9e3e8,#fff6ed);
+ border:2px solid #d9a9b3;border-radius:20px;
+ text-align:center;padding:20px 12px;
 }
-.photo {
-  position:relative;border-radius:12px;overflow:hidden;
-  background:#e9dccb;min-height:120px;
+.hourglassbig{font-size:clamp(110px,35vw,175px);line-height:1.4;display:inline-block;filter:drop-shadow(0 7px 6px #6d314033)}
+.hourglassbig.running{animation:flip 4s ease-in-out infinite}
+@keyframes flip{0%,42%{transform:rotate(0)}50%,92%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+.clock{font-size:42px;color:var(--wine);font-weight:bold;margin:8px}
+.progress{height:9px;border-radius:9px;background:#e9cbd0;overflow:hidden}
+.progress div{height:100%;background:var(--wine);width:0;transition:width .5s}
+.countbox{background:#f8e7e9;border-radius:13px;padding:15px;text-align:center}
+.countnumber{font-size:36px;color:var(--wine);font-weight:bold}
+.modal{
+ position:fixed;inset:0;background:#1b1010cc;z-index:10;
+ display:none;align-items:center;justify-content:center;padding:18px;
 }
-.photo img {width:100%;height:155px;object-fit:cover;display:block}
-.photo button {
-  position:absolute;right:5px;top:5px;
-  border:0;border-radius:50%;background:#fff;color:#722f40;
-  width:30px;height:30px;
-}
-.back {margin-bottom:12px}
-.hourglass-wrap {
-  text-align:center;background:#f2e4d1;
-  border-radius:18px;padding:22px;margin:15px 0;
-}
-.hourglass {
-  font-size:85px;display:inline-block;
-  animation:turn 4s ease-in-out infinite;
-  filter:drop-shadow(0 5px 5px #49372f33);
-}
-@keyframes turn {
-  0%,40% {transform:rotate(0deg)}
-  50%,90% {transform:rotate(180deg)}
-  100% {transform:rotate(360deg)}
-}
-.clock {font-size:38px;color:var(--wine);font-weight:bold;margin:12px}
-.progress {
-  height:8px;background:#dfd0bd;border-radius:8px;overflow:hidden;
-}
-.progress div {height:100%;background:var(--wine);width:0}
-footer {text-align:center;padding:25px;color:#927d6c;font-size:12px}
-.hidden {display:none}
-@media(min-width:600px) {
-  .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
-  .gallery {grid-template-columns:repeat(3,minmax(0,1fr))}
+.modal.show{display:flex}
+.modal img{max-width:100%;max-height:75vh;object-fit:contain;border-radius:12px}
+.modal button{position:absolute;top:20px;right:20px}
+footer{text-align:center;padding:22px;color:#f3d8de;font-size:12px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+ .gallery{grid-template-columns:repeat(3,1fr)}
+ .tile img{height:150px}
 }
 </style>
 </head>
 
 <body>
 <header>
-  <div class="top">
-    <div>
-      <div class="brand">Edith's Life Hub 💌</div>
-      <div class="subtitle">A little world of my own</div>
-    </div>
-    <button class="gear" onclick="openSettings()">⚙</button>
-  </div>
+ <div class="headerrow">
+  <div><div class="brand">Edith's Life Hub ♡</div>
+  <div class="tagline">MY LIFE · MY DREAMS · MY LITTLE WORLD</div></div>
+  <button class="gear" onclick="settings()">⚙</button>
+ </div>
 </header>
-
 <main id="app"></main>
-<footer>Made with love · Edith V.S. 🤎</footer>
+<footer>Made with love, dreams & a little sparkle · Edith V.S. ♡</footer>
+
+<div class="modal" id="imageModal" onclick="closeImage()">
+ <button class="btn">Close ✕</button>
+ <img id="modalImage" alt="Enlarged photograph">
+</div>
 
 <script>
-const defaults = [
- {id:"dreams",name:"Dear Dreams",icon:"🌷",desc:"My vision board & goals"},
- {id:"future",name:"Dear Future",icon:"🕰️",desc:"Plans & countdowns"},
- {id:"daily",name:"Dear Daily",icon:"☀️",desc:"My everyday life"},
- {id:"body",name:"Dear Body",icon:"🧴",desc:"Self-care & wellness"},
- {id:"time",name:"Dear Time",icon:"⏳",desc:"My hourglass timer"},
- {id:"style",name:"Dear Style",icon:"👗",desc:"My wardrobe & outfits"},
- {id:"diary",name:"Dear Diary",icon:"📖",desc:"My thoughts & memories"},
- {id:"money",name:"Dear Money",icon:"💰",desc:"Savings & budget"},
- {id:"faith",name:"Dear Faith",icon:"🕊️",desc:"Prayer & gratitude"},
- {id:"adventures",name:"Dear Adventures",icon:"✈️",desc:"Places & bucket list"}
-];
-
-let data;
-try {
- data=JSON.parse(localStorage.getItem("edithLifeHub"));
-} catch(e) { data=null; }
-
-if(!data) data={
- sections:defaults,
- theme:{wine:"#722f40",coffee:"#49372f",cream:"#f4ebdd"},
- profileName:"Edith",
- profileInitials:"EVS",
- entries:{},
- tasks:[],
- water:0
+const pictures={
+ dreams:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700",
+ future:"https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=700",
+ daily:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700",
+ body:"https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700",
+ time:"https://images.unsplash.com/photo-1501139083538-0139583c060f?w=700",
+ style:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700",
+ diary:"https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700",
+ money:"https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=700",
+ faith:"https://images.unsplash.com/photo-1507692049790-de58290a4334?w=700",
+ adventures:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=700"
 };
-
-data.sections=data.sections||defaults;
-data.entries=data.entries||{};
-data.theme=data.theme||{wine:"#722f40",coffee:"#49372f",cream:"#f4ebdd"};
-data.tasks=data.tasks||[];
-
-function save() {
- try {
-  localStorage.setItem("edithLifeHub",JSON.stringify(data));
- } catch(e) {
-  alert("Storage is full. Try removing some large pictures or saving fewer images.");
- }
+const defaults=[
+ ["dreams","Dear Dreams","🌷","My vision board"],
+ ["future","Dear Future","🗓️","Calendars & countdowns"],
+ ["daily","Dear Daily","☀️","My everyday planner"],
+ ["body","Dear Body","🧴","Self-care & wellness"],
+ ["time","Dear Time","⏳","Hourglass focus timer"],
+ ["style","Dear Style","🎀","Wardrobe & outfits"],
+ ["diary","Dear Diary","📖","My memories"],
+ ["money","Dear Money","💰","Savings & budget"],
+ ["faith","Dear Faith","🕊️","Prayer & gratitude"],
+ ["adventures","Dear Adventures","✈️","Places & bucket list"]
+];
+let data;
+try{data=JSON.parse(localStorage.getItem("edith-planner-v2"))}catch(e){}
+if(!data)data={sections:defaults.map(x=>({id:x[0],name:x[1],icon:x[2],desc:x[3]})),entries:{},events:{},countdowns:[],tasks:[],theme:{wine:"#702b40",pink:"#e9b9c5",cream:"#fff6ed",brown:"#49352f"},name:"Edith"};
+data.sections=data.sections||defaults.map(x=>({id:x[0],name:x[1],icon:x[2],desc:x[3]}));
+data.entries=data.entries||{};data.events=data.events||{};data.countdowns=data.countdowns||[];data.tasks=data.tasks||[];
+function save(){try{localStorage.setItem("edith-planner-v2",JSON.stringify(data))}catch(e){alert("Your browser storage is full. Please remove some large photos.")}}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function theme(){
+ let t=data.theme;
+ document.documentElement.style.setProperty("--wine",t.wine);
+ document.documentElement.style.setProperty("--pink",t.pink);
+ document.documentElement.style.setProperty("--cream",t.cream);
+ document.documentElement.style.setProperty("--brown",t.brown);
 }
-function esc(s) {
- return String(s??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-function applyTheme() {
- document.documentElement.style.setProperty("--wine",data.theme.wine);
- document.documentElement.style.setProperty("--coffee",data.theme.coffee);
- document.documentElement.style.setProperty("--cream",data.theme.cream);
-}
-applyTheme();
-
-function home() {
- const app=document.getElementById("app");
- app.innerHTML=`
- <div class="welcome">
-  <div class="small">A NEW PAGE, A NEW DAY ✨</div>
-  <h2>Welcome home, ${esc(data.profileName||"Edith")}.</h2>
-  <p>Your dreams, memories, plans and little moments all in one place.</p>
-  <div class="small">YOUR LIFE · YOUR STORY · YOUR SPACE</div>
+theme();
+function entries(id){if(!data.entries[id])data.entries[id]=[];return data.entries[id]}
+function stickerMove(el){el.classList.remove("moving");void el.offsetWidth;el.classList.add("moving")}
+function home(){
+ document.getElementById("app").innerHTML=`
+ <section class="cover">
+  <div class="eyebrow">♡ THE PERSONAL PLANNER OF ♡</div>
+  <h1>${safe(data.name)}'s little world</h1>
+  <p>Dream it · Plan it · Live it</p>
+  <img class="coverphoto" src="${pictures.dreams}" alt="Flowers and dreamy planner aesthetic">
+  <div class="eyebrow">A BEAUTIFUL LIFE, ONE PAGE AT A TIME</div>
+ </section>
+ <div class="stickers">
+  <button class="sticker" onclick="stickerMove(this)">🎀</button>
+  <button class="sticker" onclick="stickerMove(this)">🌸</button>
+  <button class="sticker" onclick="stickerMove(this)">🍒</button>
+  <button class="sticker" onclick="stickerMove(this)">🦋</button>
+  <button class="sticker" onclick="stickerMove(this)">💗</button>
+  <button class="sticker" onclick="stickerMove(this)">✨</button>
  </div>
-
- <h2 class="section-title">Open an envelope 💌</h2>
+ <div class="sectionhead"><h2>Open my planner ♡</h2><span>💌</span></div>
  <div class="grid">
  ${data.sections.map(s=>`
-  <button class="envelope" onclick="openSection('${esc(s.id)}')">
-   <span class="seal">${esc(s.icon||"💌")}</span>
-   <strong>${esc(s.name)}</strong>
-   <span>${esc(s.desc||"A little space for me")}</span>
-  </button>
- `).join("")}
+ <button class="tile" onclick="openSection('${safe(s.id)}')">
+  <img src="${pictures[s.id]||pictures.diary}" alt="${safe(s.name)}">
+  <div class="tiletext"><span class="emoji">${safe(s.icon)}</span>
+  <strong>${safe(s.name)}</strong><small>${safe(s.desc||"My personal page")}</small></div>
+ </button>`).join("")}
  </div>
-
  <div class="card">
-  <h3>⏳ A little time for yourself</h3>
-  <p>Ready for a focused session?</p>
-  <button class="btn" onclick="openSection('time')">Open hourglass timer</button>
- </div>
- `;
+  <h3>♡ Today's little reminder</h3>
+  <p>You are allowed to grow slowly. Keep showing up for the life you dream of.</p>
+  <button class="btn alt" onclick="openSection('time')">Start a focus session ⏳</button>
+ </div>`;
 }
-function getEntries(id) {
- if(!data.entries[id]) data.entries[id]=[];
- return data.entries[id];
-}
-function openSection(id) {
- if(id==="time") return timerPage();
- if(id==="daily") return dailyPage();
- const s=data.sections.find(x=>x.id===id);
- if(!s) return home();
- const entries=getEntries(id);
+function back(){home()}
+function openSection(id){
+ if(id==="future")return futurePage();
+ if(id==="time")return timerPage();
+ if(id==="daily")return dailyPage();
+ let s=data.sections.find(x=>x.id===id);if(!s)return home();
  document.getElementById("app").innerHTML=`
- <button class="btn light back" onclick="home()">← Home</button>
- <div class="welcome">
-  <div class="seal">${esc(s.icon||"💌")}</div>
-  <h2>${esc(s.name)}</h2>
-  <p>${esc(s.desc||"Your personal space.")}</p>
- </div>
-
- <div class="card">
-  <h3>✍️ Add a new page</h3>
-  <input id="entryTitle" placeholder="Give this page a title...">
-  <textarea id="entryText" placeholder="Write your thoughts, plans, ideas or memories..."></textarea>
-  <button class="btn" onclick="addEntry('${esc(id)}')">Save my page</button>
- </div>
-
- <div class="card">
-  <h3>📸 My pictures</h3>
-  <p class="small">Choose several pictures from your phone to create your own gallery.</p>
-  <input id="photos" type="file" accept="image/*" multiple>
-  <button class="btn" onclick="addPhotos('${esc(id)}')">Add pictures</button>
-  <div class="gallery">
-   ${entries.filter(e=>e.type==="photo").map(e=>`
-    <div class="photo">
-     <img src="${e.image}" alt="${esc(e.title||"My picture")}">
-     <button onclick="deleteEntry('${esc(id)}','${e.id}')">×</button>
-    </div>
-   `).join("")}
-  </div>
- </div>
-
- <h2 class="section-title">My letters & pages</h2>
- ${entries.filter(e=>e.type!=="photo").length ? entries.filter(e=>e.type!=="photo").map(e=>`
-  <div class="card">
-   <h3>${esc(e.title)}</h3>
-   <p style="white-space:pre-wrap">${esc(e.text)}</p>
-   <button class="btn light" onclick="deleteEntry('${esc(id)}','${e.id}')">Delete</button>
-  </div>
- `).join("") : `<div class="card">Your pages will appear here. Start writing your first one. 🤎</div>`}
- `;
+ <button class="btn alt back" onclick="home()">← Home</button>
+ <div class="cover"><div class="sticker">${safe(s.icon)}</div><h1>${safe(s.name)}</h1><p>${safe(s.desc||"A page of my own")}</p></div>
+ <div class="card"><h3>Write a new page ✍️</h3>
+ <input id="entryTitle" placeholder="Page title">
+ <textarea id="entryText" placeholder="Write your thoughts, plans and memories..."></textarea>
+ <button class="btn" onclick="addEntry('${safe(id)}')">Save my page ♡</button></div>
+ <div class="card"><h3>My photo collection 📸</h3>
+ <p class="muted">Choose several photos from your phone.</p>
+ <input type="file" id="photoFiles" accept="image/*" multiple>
+ <button class="btn" onclick="addPhotos('${safe(id)}')">Add pictures</button>
+ <div class="gallery">${entries(id).filter(e=>e.type==="photo").map(e=>`
+ <figure><img src="${e.image}" onclick="showImage('${e.image}')" alt="${safe(e.title)}">
+ <button class="del" onclick="deleteEntry('${safe(id)}','${e.id}')">×</button>
+ <figcaption>${safe(e.title)}</figcaption></figure>`).join("")}</div></div>
+ <h2>My saved pages</h2>
+ ${entries(id).filter(e=>e.type==="text").map(e=>`<div class="card"><h3>${safe(e.title)}</h3><p style="white-space:pre-wrap">${safe(e.text)}</p><button class="btn alt" onclick="deleteEntry('${safe(id)}','${e.id}')">Delete</button></div>`).join("")}`;
 }
-function addEntry(id) {
- const title=document.getElementById("entryTitle").value.trim();
- const text=document.getElementById("entryText").value.trim();
- if(!title&&!text) return alert("Write something first.");
- getEntries(id).unshift({id:String(Date.now()),type:"text",title:title||"My page",text});
+function addEntry(id){
+ let title=document.getElementById("entryTitle").value.trim(),text=document.getElementById("entryText").value.trim();
+ if(!title&&!text)return alert("Write something first.");
+ entries(id).unshift({id:String(Date.now()),type:"text",title:title||"My page",text});
  save();openSection(id);
 }
-function addPhotos(id) {
- const input=document.getElementById("photos");
- const files=Array.from(input.files||[]);
- if(!files.length) return alert("Choose some pictures first.");
+function addPhotos(id){
+ let files=[...document.getElementById("photoFiles").files];if(!files.length)return alert("Choose pictures first.");
  let done=0;
  files.forEach(file=>{
-  if(!file.type.startsWith("image/")) {done++;return;}
-  const reader=new FileReader();
-  reader.onload=()=>{
-   getEntries(id).unshift({
-    id:String(Date.now())+Math.random(),
-    type:"photo",title:file.name,image:reader.result
-   });
-   done++;
-   if(done===files.length) {save();openSection(id);}
-  };
-  reader.onerror=()=>{done++;if(done===files.length)openSection(id);};
-  reader.readAsDataURL(file);
+ let r=new FileReader();r.onload=()=>{entries(id).unshift({id:String(Date.now())+Math.random(),type:"photo",title:file.name,image:r.result});done++;if(done===files.length){save();openSection(id)}};
+ r.onerror=()=>{done++;if(done===files.length)openSection(id)};
+ r.readAsDataURL(file);
  });
 }
-function deleteEntry(id,entryId) {
- if(!confirm("Delete this item?"))return;
- data.entries[id]=getEntries(id).filter(e=>e.id!==entryId);
- save();openSection(id);
-}
+function deleteEntry(id,eid){if(!confirm("Delete this item?"))return;data.entries[id]=entries(id).filter(e=>e.id!==eid);save();openSection(id)}
+function showImage(src){document.getElementById("modalImage").src=src;document.getElementById("imageModal").classList.add("show")}
+function closeImage(){document.getElementById("imageModal").classList.remove("show")}
 
-function dailyPage() {
+/* MONTHLY + COUNTDOWN CALENDAR */
+let calDate=new Date();
+function dateKey(y,m,d){return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+function futurePage(){
+ const y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+ let html="";
+ for(let i=0;i<first;i++)html+="<div></div>";
+ for(let d=1;d<=days;d++){
+  let key=dateKey(y,m,d),has=(data.events[key]||[]).length;
+  let today=key===dateKey(new Date().getFullYear(),new Date().getMonth(),new Date().getDate());
+  html+=`<button class="day ${today?"today":""} ${has?"has":""}" onclick="dayDetails('${key}')">${d}${has?'<span class="dot">♥</span>':""}</button>`;
+ }
  document.getElementById("app").innerHTML=`
- <button class="btn light back" onclick="home()">← Home</button>
- <div class="welcome"><h2>Dear Daily ☀️</h2><p>Small steps make a beautiful life.</p></div>
+ <button class="btn alt back" onclick="home()">← Home</button>
+ <div class="cover"><h1>Dear Future ♡</h1><p>Make plans, make memories.</p></div>
  <div class="card">
-  <h3>My to-do list</h3>
-  <input id="taskInput" placeholder="What would you like to do?">
-  <button class="btn" onclick="addTask()">Add task</button>
-  ${data.tasks.map(t=>`
-   <div class="item">
-    <label style="display:flex;gap:8px;align-items:center">
-     <input type="checkbox" style="width:auto;margin:0" ${t.done?"checked":""} onchange="toggleTask('${t.id}')">
-     <span style="${t.done?"text-decoration:line-through":""}">${esc(t.text)}</span>
-    </label>
-    <button onclick="deleteTask('${t.id}')">✕</button>
-   </div>
-  `).join("")}
+ <div class="calendarhead"><button onclick="changeMonth(-1)">‹</button><h2>${calDate.toLocaleString("en",{month:"long",year:"numeric"})}</h2><button onclick="changeMonth(1)">›</button></div>
+ <div class="calgrid">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>`<div class="dayname">${x}</div>`).join("")}${html}</div>
+ <p class="muted">Tap any date to add or view an event. Gold borders show dates with plans.</p>
  </div>
- <div class="card">
-  <h3>💧 Water tracker</h3>
-  <p>Glasses today: <strong>${data.water||0}</strong></p>
-  <button class="btn" onclick="data.water=(data.water||0)+1;save();dailyPage()">+ Add a glass</button>
-  <button class="btn light" onclick="data.water=0;save();dailyPage()">Reset</button>
+ <div class="card"><h2>My countdowns ⏰</h2>
+ <input id="countName" placeholder="What are you counting down to?">
+ <label>Event date</label><input id="countDate" type="date">
+ <button class="btn" onclick="addCountdown()">Create countdown</button>
+ ${data.countdowns.map(c=>{
+ let diff=Math.ceil((new Date(c.date+"T00:00:00")-new Date(new Date().toDateString()))/86400000);
+ return `<div class="countbox"><div>${safe(c.name)}</div><div class="countnumber">${diff<0?"Passed":diff}</div><div class="muted">${diff===0?"It's today!":diff<0?"days ago":"days to go"} · ${safe(c.date)}</div><button class="btn alt" onclick="deleteCountdown('${c.id}')">Remove</button></div>`;
+ }).join("")}
+ </div>
+ <div class="card"><h2>My upcoming events</h2>
+ ${Object.keys(data.events).sort().filter(k=>k>=dateKey(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())).flatMap(k=>(data.events[k]||[]).map(e=>`<p>♡ <strong>${safe(k)}</strong> — ${safe(e)}</p>`)).join("")||"No upcoming events yet."}
  </div>`;
 }
-function addTask() {
- const v=document.getElementById("taskInput").value.trim();
- if(!v)return;
- data.tasks.push({id:String(Date.now()),text:v,done:false});
- save();dailyPage();
+function changeMonth(n){calDate=new Date(calDate.getFullYear(),calDate.getMonth()+n,1);futurePage()}
+function dayDetails(key){
+ let old=(data.events[key]||[]).join("\n");
+ let val=prompt("Plans for "+key+". Add an event or leave blank to cancel.",old);
+ if(val===null)return;
+ data.events[key]=val.split("\n").map(x=>x.trim()).filter(Boolean);
+ if(!data.events[key].length)delete data.events[key];
+ save();futurePage();
 }
-function toggleTask(id) {
- const t=data.tasks.find(x=>x.id===id);
- if(t)t.done=!t.done;
- save();dailyPage();
+function addCountdown(){
+ let n=document.getElementById("countName").value.trim(),d=document.getElementById("countDate").value;
+ if(!n||!d)return alert("Enter an event name and date.");
+ data.countdowns.push({id:String(Date.now()),name:n,date:d});save();futurePage();
 }
-function deleteTask(id) {
- data.tasks=data.tasks.filter(t=>t.id!==id);
- save();dailyPage();
-}
+function deleteCountdown(id){data.countdowns=data.countdowns.filter(x=>x.id!==id);save();futurePage()}
 
-let timerInterval=null,timerLeft=0,timerTotal=0;
-function timerPage() {
+/* HOURGLASS TIMER */
+let seconds=0,total=0,interval=null;
+function timerPage(){
  stopTimer();
  document.getElementById("app").innerHTML=`
- <button class="btn light back" onclick="home()">← Home</button>
- <div class="welcome" style="text-align:center">
-  <h2>Dear Time ⏳</h2>
-  <p>Slow down. Focus. Make this moment count.</p>
-  <div class="hourglass-wrap">
-   <div class="hourglass">⏳</div>
-   <div class="clock" id="clock">25:00</div>
-   <div class="progress"><div id="timerProgress"></div></div>
-  </div>
-  <label>Choose your focus time</label>
-  <select id="minutes">
-   <option value="5">5 minutes</option>
-   <option value="15">15 minutes</option>
-   <option value="25" selected>25 minutes</option>
-   <option value="30">30 minutes</option>
-   <option value="45">45 minutes</option>
-   <option value="60">60 minutes</option>
+ <button class="btn alt back" onclick="home()">← Home</button>
+ <div class="cover"><h1>Dear Time ⏳</h1><p>Let the sand remind you to focus.</p></div>
+ <div class="hourglassbox">
+  <div class="hourglassbig" id="hourglass">⏳</div>
+  <div class="clock" id="clock">25:00</div>
+  <div class="progress"><div id="timerBar"></div></div>
+  <p id="timerStatus">A little time just for you ♡</p>
+  <label>Choose your session</label>
+  <select id="duration" onchange="resetTimer()">
+   <option value="5">5 minutes</option><option value="15">15 minutes</option>
+   <option value="25" selected>25 minutes</option><option value="30">30 minutes</option>
+   <option value="45">45 minutes</option><option value="60">60 minutes</option>
    <option value="90">90 minutes</option>
   </select>
-  <button class="btn" onclick="startTimer()">Start</button>
-  <button class="btn secondary" onclick="pauseTimer()">Pause</button>
-  <button class="btn light" onclick="resetTimer()">Reset</button>
-  <p class="small" id="timerMessage">Your time, your pace. 🤎</p>
+  <button class="btn" onclick="startTimer()">▶ Start</button>
+  <button class="btn alt" onclick="pauseTimer()">Ⅱ Pause</button>
+  <button class="btn gold" onclick="resetTimer()">↻ Reset</button>
  </div>
- <div class="card">
-  <h3>Little reminder</h3>
-  <p>You don't have to do everything today. Just give the next few minutes your attention.</p>
- </div>`;
+ <div class="card"><h3>♡ A gentle reminder</h3><p>One thing at a time. Give yourself permission to focus without rushing.</p></div>`;
+ resetTimer();
 }
-function showClock() {
- const m=String(Math.floor(timerLeft/60)).padStart(2,"0");
- const s=String(timerLeft%60).padStart(2,"0");
- const c=document.getElementById("clock");
- if(c)c.textContent=m+":"+s;
- const p=document.getElementById("timerProgress");
- if(p)p.style.width=(timerTotal?100*(1-timerLeft/timerTotal):0)+"%";
+function displayTimer(){
+ let el=document.getElementById("clock");if(!el)return;
+ el.textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+ let bar=document.getElementById("timerBar");if(bar)bar.style.width=(total?100*(1-seconds/total):0)+"%";
 }
-function startTimer() {
- if(timerInterval)return;
- if(timerLeft<=0) {
-  timerTotal=Number(document.getElementById("minutes").value)*60;
-  timerLeft=timerTotal;
- }
- document.getElementById("timerMessage").textContent="Focus on one thing at a time. ✨";
- showClock();
- timerInterval=setInterval(()=>{
-  timerLeft--;
-  showClock();
-  if(timerLeft<=0) {
+function startTimer(){
+ if(interval)return;
+ if(seconds<=0){total=Number(document.getElementById("duration").value)*60;seconds=total}
+ document.getElementById("timerStatus").textContent="You're doing beautifully. Keep going ♡";
+ document.getElementById("hourglass").classList.add("running");
+ displayTimer();
+ interval=setInterval(()=>{
+  seconds--;displayTimer();
+  if(seconds<=0){
    stopTimer();
-   document.getElementById("timerMessage").textContent="Beautiful work! Your session is complete. 🤎";
-   alert("Your focus session is complete!");
+   document.getElementById("timerStatus").textContent="Session complete! Well done ♡";
+   alert("Your focus session is complete! Take a little break.");
   }
  },1000);
 }
-function pauseTimer() {
- stopTimer();
- const m=document.getElementById("timerMessage");
- if(m)m.textContent="Timer paused. Take a breath.";
-}
-function resetTimer() {
- stopTimer();
- timerLeft=0;
- timerTotal=0;
- const c=document.getElementById("clock");
- if(c)c.textContent="25:00";
- const p=document.getElementById("timerProgress");
- if(p)p.style.width="0%";
- const m=document.getElementById("timerMessage");
- if(m)m.textContent="Ready when you are. 🤎";
-}
-function stopTimer() {
- if(timerInterval)clearInterval(timerInterval);
- timerInterval=null;
+function stopTimer(){if(interval)clearInterval(interval);interval=null;let h=document.getElementById("hourglass");if(h)h.classList.remove("running")}
+function pauseTimer(){stopTimer();let s=document.getElementById("timerStatus");if(s)s.textContent="Paused. Breathe and take your time."}
+function resetTimer(){
+ stopTimer();let d=document.getElementById("duration");if(!d)return;
+ seconds=Number(d.value)*60;total=seconds;displayTimer();
+ let s=document.getElementById("timerStatus");if(s)s.textContent="Ready when you are ♡";
 }
 
-function openSettings() {
+/* DAILY + WEEKLY PLANNER */
+function dailyPage(){
+ let now=new Date(),start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));
+ let week=Array.from({length:7},(_,i)=>{let d=new Date(start);d.setDate(start.getDate()+i);return d});
  document.getElementById("app").innerHTML=`
- <button class="btn light back" onclick="home()">← Home</button>
- <div class="welcome"><h2>My Settings ⚙️</h2><p>Make your little world your own.</p></div>
-
- <div class="card">
-  <h3>🎨 Appearance</h3>
-  <label>Burgundy</label><input type="color" value="${data.theme.wine}" onchange="changeTheme('wine',this.value)">
-  <label>Coffee brown</label><input type="color" value="${data.theme.coffee}" onchange="changeTheme('coffee',this.value)">
-  <label>Cream</label><input type="color" value="${data.theme.cream}" onchange="changeTheme('cream',this.value)">
-  <button class="btn" onclick="quickTheme('#722f40','#49372f','#f4ebdd')">Burgundy collection</button>
-  <button class="btn secondary" onclick="quickTheme('#594337','#49372f','#eee3d7')">Coffee collection</button>
-  <button class="btn light" onclick="quickTheme('#77736f','#49372f','#fff9f0')">Warm grey collection</button>
+ <button class="btn alt back" onclick="home()">← Home</button>
+ <div class="cover"><h1>Dear Daily ☀️</h1><p>My week, my plans, my progress.</p></div>
+ <div class="card"><h2>This week ♡</h2><div class="weekrow">${week.map(d=>`<div class="weekday">${d.toLocaleDateString("en",{weekday:"short"})}<strong>${d.getDate()}</strong></div>`).join("")}</div></div>
+ <div class="card"><h2>My to-do list</h2>
+ <input id="taskText" placeholder="Add something to do...">
+ <button class="btn" onclick="addTask()">Add task +</button>
+ ${data.tasks.map(t=>`<div class="item"><label><input type="checkbox" style="width:auto;display:inline" ${t.done?"checked":""} onchange="toggleTask('${t.id}')"> ${safe(t.text)}</label><button onclick="deleteTask('${t.id}')">×</button></div>`).join("")}
  </div>
+ <div class="card"><h2>My daily notes</h2><textarea id="dailyNote" placeholder="What is on my mind today?">${safe(data.dailyNote||"")}</textarea><button class="btn" onclick="data.dailyNote=document.getElementById('dailyNote').value;save();alert('Saved ♡')">Save note</button></div>`;
+}
+function addTask(){let v=document.getElementById("taskText").value.trim();if(!v)return;data.tasks.push({id:String(Date.now()),text:v,done:false});save();dailyPage()}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save();dailyPage()}
+function deleteTask(id){data.tasks=data.tasks.filter(t=>t.id!==id);save();dailyPage()}
 
- <div class="card">
-  <h3>👤 My profile</h3>
-  <label>My name</label>
-  <input id="profileName" value="${esc(data.profileName)}">
-  <label>My initials</label>
-  <input id="profileInitials" value="${esc(data.profileInitials)}">
-  <button class="btn" onclick="saveProfile()">Save profile</button>
+/* SETTINGS */
+function settings(){
+ document.getElementById("app").innerHTML=`
+ <button class="btn alt back" onclick="home()">← Home</button>
+ <div class="cover"><h1>My little settings ⚙</h1><p>Personalise your planner.</p></div>
+ <div class="card"><h2>My profile</h2><label>Name on dashboard</label><input id="myName" value="${safe(data.name)}"><button class="btn" onclick="data.name=document.getElementById('myName').value;save();home()">Save name</button></div>
+ <div class="card"><h2>Colour palette 🎀</h2>
+ ${["wine","pink","cream","brown"].map(k=>`<label>${k}</label><input type="color" value="${data.theme[k]}" onchange="data.theme['${k}']=this.value;save();theme()">`).join("")}
+ <button class="btn alt" onclick="data.theme={wine:'#702b40',pink:'#e9b9c5',cream:'#fff6ed',brown:'#49352f'};save();theme();settings()">Restore original colours</button>
  </div>
-
- <div class="card">
-  <h3>💌 My envelopes</h3>
-  <button class="btn" onclick="addSection()">+ Create envelope</button>
-  ${data.sections.map(s=>`
-   <div class="item">
-    <span>${esc(s.icon)} ${esc(s.name)}</span>
-    <span>
-     <button onclick="renameSection('${esc(s.id)}')">Rename</button>
-     <button onclick="changeIcon('${esc(s.id)}')">Icon</button>
-     ${!defaults.some(d=>d.id===s.id)?`<button onclick="removeSection('${esc(s.id)}')">Delete</button>`:""}
-    </span>
-   </div>
-  `).join("")}
+ <div class="card"><h2>My planner sections</h2>
+ <button class="btn" onclick="newSection()">+ Add a section</button>
+ ${data.sections.map(s=>`<div class="item">${safe(s.icon)} ${safe(s.name)} <button onclick="editSection('${safe(s.id)}')">Rename</button>${!defaults.some(d=>d[0]===s.id)?`<button onclick="removeSection('${safe(s.id)}')">Delete</button>`:""}</div>`).join("")}
  </div>
-
- <div class="card">
-  <h3>💾 Backup my dashboard</h3>
-  <p>Export your notes, tasks, settings and saved pictures.</p>
-  <button class="btn" onclick="exportData()">Download backup</button>
-  <label>Restore a previous backup</label>
-  <input type="file" accept=".json,application/json" onchange="importData(event)">
+ <div class="card"><h2>Backup my planner 💾</h2>
+ <button class="btn" onclick="backup()">Download backup</button>
+ <label>Restore a backup</label><input type="file" accept=".json" onchange="restore(event)">
  </div>
-
- <div class="card">
-  <h3>About</h3>
-  <p>Edith's Life Hub · Personal Edition</p>
-  <p class="small">Your little world, designed by you. 🤎</p>
- </div>`;
+ <div class="card"><h2>About</h2><p>Edith's Life Hub · Personal Planner</p><p class="muted">Your dreams deserve beautiful pages ♡</p></div>`;
 }
-function changeTheme(k,v) {
- data.theme[k]=v;save();applyTheme();
+function newSection(){
+ let n=prompt("Name your new planner section");if(!n)return;
+ let id="custom"+Date.now();data.sections.push({id,name:n,icon:"💌",desc:"My personal space"});save();settings();
 }
-function quickTheme(w,c,cr) {
- data.theme={wine:w,coffee:c,cream:cr};
- save();applyTheme();openSettings();
+function editSection(id){let s=data.sections.find(x=>x.id===id);if(!s)return;let n=prompt("New section name",s.name);if(n){s.name=n;save();settings()}}
+function removeSection(id){if(!confirm("Delete this section and its pages?"))return;data.sections=data.sections.filter(s=>s.id!==id);delete data.entries[id];save();settings()}
+function backup(){
+ let blob=new Blob([JSON.stringify(data)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="edith-life-hub-backup.json";a.click();URL.revokeObjectURL(url);
 }
-function saveProfile() {
- data.profileName=document.getElementById("profileName").value;
- data.profileInitials=document.getElementById("profileInitials").value;
- save();alert("Your profile has been saved!");
-}
-function addSection() {
- const name=prompt("What would you like to call your new envelope?");
- if(!name)return;
- const id="custom"+Date.now();
- data.sections.push({id,name,icon:"💌",desc:"My own little space"});
- save();openSettings();
-}
-function renameSection(id) {
- const s=data.sections.find(x=>x.id===id);
- if(!s)return;
- const n=prompt("New envelope name:",s.name);
- if(n&&n.trim()){s.name=n.trim();save();openSettings();}
-}
-function changeIcon(id) {
- const s=data.sections.find(x=>x.id===id);
- if(!s)return;
- const n=prompt("Choose an emoji for this envelope:",s.icon);
- if(n){s.icon=n;save();openSettings();}
-}
-function removeSection(id) {
- if(!confirm("Delete this envelope and its saved pages?"))return;
- data.sections=data.sections.filter(x=>x.id!==id);
- delete data.entries[id];
- save();openSettings();
-}
-function exportData() {
- const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="edith-life-hub-backup.json";
- a.click();URL.revokeObjectURL(url);
-}
-function importData(event) {
- const file=event.target.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try {
-   const d=JSON.parse(reader.result);
-   if(!d.sections||!d.theme)throw new Error("Invalid backup");
-   data=d;save();location.reload();
-  } catch(e) {alert("That backup file could not be opened.");}
- };
- reader.readAsText(file);
+function restore(e){
+ let f=e.target.files[0];if(!f)return;let r=new FileReader();
+ r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.sections||!d.theme)throw Error();data=d;save();theme();home();alert("Backup restored ♡")}catch(x){alert("That backup could not be read.")}};
+ r.readAsText(f);
 }
 home();
 </script>
